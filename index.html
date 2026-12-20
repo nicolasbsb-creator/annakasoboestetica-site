@@ -342,6 +342,54 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(205,146,140,.5)}
 .map-face p{font-size:.86rem;color:rgba(246,227,201,.75);max-width:44ch}
 .map-face .btn{background:transparent}
 @media (max-width:620px){.map-box{aspect-ratio:4/3}}
+
+/* ===== Refino visual (dez/2026): menos caixa-alta, fita métrica como assinatura ===== */
+:root{--fita:rgba(132,0,0,.38)}
+/* Rótulos de seção: itálico da display, sem caixa-alta; a marca é um trecho de fita métrica */
+.eyebrow{font-family:var(--display);font-style:italic;font-size:1.22rem;font-weight:500;letter-spacing:0;text-transform:none;gap:16px}
+.eyebrow::before{width:46px;height:9px;background:
+  linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 9px) left bottom/100% 5px no-repeat,
+  repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 45px) left bottom/100% 9px no-repeat;opacity:.8}
+/* Botões, abas, menu e etiquetas em caixa baixa, mais legíveis */
+.btn{font-size:.98rem;letter-spacing:.01em;text-transform:none;font-weight:500;padding:16px 28px}
+.nav .btn{font-size:.9rem}
+.menu a{text-transform:none;letter-spacing:.01em;font-size:.95rem}
+@media (max-width:1440px){.menu a{font-size:.88rem;letter-spacing:0}}
+.tab{text-transform:none;letter-spacing:.01em;font-size:.95rem}
+.badge,.sig-tag{text-transform:none;letter-spacing:.02em;font-size:.85rem}
+.about-role{text-transform:none;letter-spacing:.01em;font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--cacau-soft)}
+.creds small,.c-block h4,.bt-card .cat{text-transform:none;letter-spacing:.02em;font-size:.9rem}
+.nutra-photo figcaption,.ba-label,.video-tag,.copy{text-transform:none;letter-spacing:.02em}
+.ba-label{font-size:.8rem}
+.nutra-photo figcaption{font-size:.82rem}
+.copy{font-size:.85rem}
+.c-block h4{font-family:var(--display);font-style:italic;font-size:1.15rem;font-weight:500}
+
+/* Hero: a linha de credenciais vira uma fita métrica */
+.hero-meta{border-top:0;position:relative;padding-top:30px}
+.hero-meta::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:
+  linear-gradient(var(--fita),var(--fita)) left top/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,var(--fita) 0 1px,transparent 1px 10px) left top/100% 6px no-repeat,
+  repeating-linear-gradient(90deg,var(--fita) 0 1px,transparent 1px 50px) left top/100% 14px no-repeat}
+.hero-meta i{border-radius:0;width:1px;height:12px;background:var(--bordo)}
+
+/* Como funciona: as quatro etapas marcadas ao longo de uma fita */
+.journey{position:relative;gap:clamp(20px,3vw,40px);margin-top:64px;padding-top:58px}
+.journey::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:
+  linear-gradient(var(--fita),var(--fita)) left top/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,var(--fita) 0 1px,transparent 1px 12px) left top/100% 7px no-repeat,
+  repeating-linear-gradient(90deg,var(--fita) 0 1px,transparent 1px 60px) left top/100% 18px no-repeat}
+.j{background:transparent;border-radius:0;padding:0;position:relative}
+.j::before{position:absolute;top:-58px;left:0;width:34px;height:34px;border-radius:50%;background:var(--bordo);color:var(--creme);
+  font-family:var(--display);font-style:normal;font-size:1.05rem;display:grid;place-items:center;content:counter(j);transform:translateY(-50%)}
+.j h4{font-size:1.6rem}
+@media (max-width:980px){.journey{padding-top:0;margin-top:44px;border-left:1px solid var(--fita);padding-left:34px;gap:34px}
+  .journey::before{display:none}.journey{margin-left:17px}.j::before{top:-4px;left:-52px;transform:none}}
+
+/* Contato e rodapé mais enxutos */
+.contact{padding-bottom:clamp(64px,8vw,96px)}
+footer .wrap{row-gap:14px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "@id": "https://www.annakasoboestetica.com/#clinica", "name": "Anna Kasobo Estética Avançada", "legalName": "43.445.315 Anna Karolina Soares Borges", "taxID": "43.445.315/0001-55", "url": "https://www.annakasoboestetica.com/", "image": "https://www.annakasoboestetica.com/img/og-anna-kasobo.jpg", "logo": "https://www.annakasoboestetica.com/img/favicon-512.png", "telephone": "+55 61 99594-6554", "address": {"@type": "PostalAddress", "streetAddress": "SCN Quadra 2, Bloco D, Liberty Mall, Torre B, Sala 729, Asa Norte", "addressLocality": "Brasília", "addressRegion": "DF", "postalCode": "70712-904", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -15.7868693, "longitude": -47.8842686}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"}], "sameAs": ["https://www.instagram.com/draannakasobo/", "https://www.facebook.com/AnnaKasoboEstetica/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é o Kasobo Sculpt?", "acceptedAnswer": {"@type": "Answer", "text": "É um protocolo personalíssimo criado pela Dra. Anna e montado de acordo com as características de cada paciente. Começa pela leitura do seu corpo na consulta, passa pela desinflamação interna com nutracêuticos e segue para a remodelagem não invasiva da gordura localizada e do contorno corporal."}}, {"@type": "Question", "name": "O tratamento é invasivo?", "acceptedAnswer": {"@type": "Answer", "text": "A remodelagem do Kasobo Sculpt é não invasiva, sem cortes e sem cirurgia. O Kasobo Slim é um projeto minimamente invasivo. Qual caminho faz sentido para você é definido na consulta estética personalizada."}}, {"@type": "Question", "name": "Qual protocolo é indicado para mim?", "acceptedAnswer": {"@type": "Answer", "text": "O Kasobo Sculpt é montado sob medida para o seu corpo. O Kasobo 180º foi criado para gordurinhas menores, sem tirar você da rotina. O Kasobo Slim une redução de gordura e trabalho da musculatura. A indicação é feita pela Dra. Anna depois da avaliação."}}, {"@type": "Question", "name": "Quantas sessões são necessárias e quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Não trabalhamos com pacotes prontos. O número de sessões e o investimento são definidos na consulta, de acordo com o seu objetivo e com a resposta do seu corpo."}}, {"@type": "Question", "name": "Os resultados são garantidos?", "acceptedAnswer": {"@type": "Answer", "text": "Os resultados variam de pessoa para pessoa e dependem do protocolo indicado, do número de sessões e dos cuidados em casa. Por isso cada etapa é acompanhada de perto, com ajustes ao longo do tratamento."}}, {"@type": "Question", "name": "Quem faz o atendimento?", "acceptedAnswer": {"@type": "Answer", "text": "Todo o atendimento é feito pela Dra. Anna Kasobo, enfermeira esteta pós-graduada em estética e especialista em harmonização corporal (COREN nº 516.318)."}}, {"@type": "Question", "name": "Onde fica o consultório e qual o horário?", "acceptedAnswer": {"@type": "Answer", "text": "No Liberty Mall: SCN Quadra 2, Bloco D, Torre B, Sala 729, Asa Norte, Brasília – DF. Atendemos de segunda a sexta, das 9h às 20h, e aos sábados, das 9h às 14h."}}, {"@type": "Question", "name": "Como faço para agendar?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo WhatsApp (61) 99594-6554. É só chamar e escolher o melhor horário para a sua consulta estética personalizada."}}]}</script>

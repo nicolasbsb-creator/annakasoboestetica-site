@@ -130,9 +130,11 @@ def head(titulo, desc, url, og, extra_ld, prefixo, css_extra=''):
 <meta name="twitter:image" content="{SITE}/img/{og}">
 <link rel="preload" as="image" href="{prefixo}img/{'dra-anna-kasobo.jpg' if not prefixo else 'dra-anna-avaliacao.jpg'}">
 {fontes.strip()}
-<style>{estilo}{css_extra}</style>
+<style>{estilo}{css_extra}
+.skip{{position:absolute;left:16px;top:-100px;z-index:1000;background:var(--cacau);color:var(--creme);padding:12px 18px;border-radius:10px;font-weight:500;text-decoration:none}}.skip:focus{{top:12px}}.sr-only{{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}main:focus{{outline:none}}</style>
 {lds}</head>
 <body>
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
 '''
 
 # ---------- 3. home ----------
@@ -165,7 +167,7 @@ sobre = bloco(r'<section class="about" id="sobre">.*?</section>')
 faq = bloco(r'<section class="faq" id="duvidas".*?</section>')
 contato = bloco(r'<section class="contact" id="contato">.*?</section>')
 rodape = bloco(r'<footer>.*?</footer>').replace('href="privacidade.html"', 'href="../privacidade.html"')
-flutuante = bloco(r'<a class="float".*?</a>')
+flutuante = bloco(r'<aside aria-label="Atalho para agendamento"><a class="float".*?</a></aside>')
 aviso = bloco(r'<div class="consent".*?</div>\s*</div>').replace('href="privacidade.html"', 'href="../privacidade.html"')
 scripts = re.findall(r'<script>.*?</script>', corpo, re.S)
 medicao = next(s for s in scripts if 'MEDIÇÃO' in s)
@@ -204,7 +206,7 @@ corpo_lp = f'''{defs}
 
 {header}
 
-<main id="inicio">
+<main id="inicio" tabindex="-1">
 {hero}
   {sculpt}
 

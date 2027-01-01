@@ -33,7 +33,7 @@ def minutos(body):
     return max(2, round(words / 200))
 
 CSS = """
-:root{--cacau:#413131;--bordo:#840000;--terracota:#BE6142;--rose:#CD928C;--nude:#EFC2BD;--creme:#F6E3C9;--creme-claro:#FBF1E4;--cacau-soft:#5a4646;
+:root{--cacau:#413131;--bordo:#840000;--terracota:#8F3F25;--rose:#CD928C;--nude:#EFC2BD;--creme:#F6E3C9;--creme-claro:#FBF1E4;--cacau-soft:#5a4646;
 --display:"Cormorant Garamond",Garamond,"Times New Roman",serif;--body:"Jost","Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--creme-claro);color:var(--cacau);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -51,6 +51,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .pill.solid:hover{background:var(--cacau);border-color:var(--cacau)}
 @media (max-width:560px){.pill.hide-sm{display:none}.pill{padding:9px 12px;font-size:.66rem;letter-spacing:.1em}.logo{width:66px}}
 .hero{background:var(--nude);padding-block:clamp(44px,8vw,86px)}
+.skip{position:absolute;left:16px;top:-100px;z-index:1000;background:var(--cacau);color:var(--creme);padding:12px 18px;border-radius:10px;font-weight:500;text-decoration:none}.skip:focus{top:12px}main:focus{outline:none}
 .eyebrow{font-size:.74rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--terracota);display:flex;align-items:center;gap:14px;margin:0}
 .eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -163,6 +164,7 @@ def page(title, desc, canonical, body, extra_head=""):
 {extra_head}
 {adsense_head()}</head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 {body}
 <script>/* Metricool: só para quem aceitou os cookies no site (LGPD) */
 try{{if(localStorage.getItem('ak_consent')==='sim'){{var i=new Image(1,1);i.alt='';i.src='https://tracker.metricool.com/c3po.jpg?hash=cfef056ff1777595951f0740a65c2356';}}}}catch(e){{}}</script>
@@ -201,13 +203,13 @@ def build():
               "author":{"@type":"Organization","name":"Anna Kasobo Estética Avançada"},
               "publisher":{"@type":"Organization","name":"Anna Kasobo Estética Avançada"}}, ensure_ascii=False)
         body = f"""{header('../')}
-<div class="hero"><div class="wrap">
+<section class="hero" aria-label="Apresentação"><div class="wrap">
   <p class="eyebrow">{html.escape(p["category"])}</p>
   <h1>{html.escape(p["title"])}</h1>
   <p class="lead">{html.escape(p["summary"])}</p>
   <div class="meta"><span>{data_br(p["date"])}</span><span>{p["read_min"]} min de leitura</span><span>Por Equipe Anna Kasobo</span></div>
-</div></div>
-<main class="wrap"><article>
+</div></section>
+<main id="conteudo" tabindex="-1" class="wrap"><article>
 {p["body"]}
 <div class="author">{MONO}<div><b>Equipe Anna Kasobo</b><small>Clínica da Dra. Anna Kasobo, enfermeira esteta (COREN nº 516.318), especialista em harmonização corporal em Brasília</small></div></div>
 <div class="cta"><h3>Quer saber o que funciona para o seu corpo?</h3><p style="margin:0">Cada caso é avaliado individualmente na consulta estética personalizada.</p><a href="{WA}" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
@@ -231,12 +233,12 @@ def build():
     grid = f'<div class="cards">{"".join(card(p) for p in rest)}</div>' if rest else ""
     empty = "" if posts else "<p>Em breve, novos textos por aqui.</p>"
     body = f"""{header('../')}
-<div class="hero"><div class="wrap wide">
+<section class="hero" aria-label="Apresentação"><div class="wrap wide">
   <p class="eyebrow">Blog</p>
   <h1>Estética <em>sem mistério</em></h1>
   <p class="lead">Textos curtos e diretos sobre procedimentos não invasivos, cuidados e o que a ciência diz, escritos para quem quer decidir com informação. Novo texto de segunda a sexta.</p>
-</div></div>
-<main class="wrap wide list">{feat}{grid}{empty}</main>
+</div></section>
+<main id="conteudo" tabindex="-1" class="wrap wide list">{feat}{grid}{empty}</main>
 {footer('../')}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Blog · Anna Kasobo Estética Avançada", "Estética sem mistério: textos sobre procedimentos não invasivos, cuidados e resultados, da clínica da Dra. Anna Kasobo.", f"{SITE}/blog/", body))

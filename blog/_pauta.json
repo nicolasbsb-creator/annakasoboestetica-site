@@ -189,7 +189,9 @@
     },
     {
       "tema": "Peeling retinoico: renovação da pele sem drama",
-      "status": "pendente"
+      "status": "publicado",
+      "data": "2027-01-01",
+      "slug": "peeling-retinoico-renovacao-da-pele-sem-drama"
     },
     {
       "tema": "Manchas na pele: o que o peeling de clareamento pode e não pode fazer",
@@ -225,6 +227,38 @@
     },
     {
       "tema": "Consulta estética personalizada: o que acontece e como se preparar",
+      "status": "pendente"
+    },
+    {
+      "tema": "Bumbum e culotes: como o contorno da região posterior entra no plano",
+      "status": "pendente"
+    },
+    {
+      "tema": "Braços e costas: cuidando das áreas que a roupa revela",
+      "status": "pendente"
+    },
+    {
+      "tema": "Culote e coxas: gordura localizada, retenção e estímulos não invasivos",
+      "status": "pendente"
+    },
+    {
+      "tema": "Rotina de sono, estresse e medidas: o que o corpo conta fora da academia",
+      "status": "pendente"
+    },
+    {
+      "tema": "Hidratação e pele do corpo: base para qualquer protocolo de contorno",
+      "status": "pendente"
+    },
+    {
+      "tema": "Manutenção do resultado: como cuidar do corpo depois do protocolo",
+      "status": "pendente"
+    },
+    {
+      "tema": "Celulite e estrias: expectativas realistas para cada procedimento",
+      "status": "pendente"
+    },
+    {
+      "tema": "Pernas cansadas e inchaço: quando procurar avaliação antes do procedimento",
       "status": "pendente"
     }
   ]
